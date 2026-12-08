@@ -1,0 +1,15 @@
+{
+  "name": "veylgrain-sdk",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "description": "Official Veylgrain client for server-side JavaScript and TypeScript",
+  "exports": {
+    ".": {
+      "types": "./client.d.mts",
+      "import": "./client.mjs"
+    }
+  },
+  "files": ["client.mjs", "client.d.mts"],
+  "engines": { "node": ">=22" }
+}
