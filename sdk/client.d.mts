@@ -80,6 +80,11 @@ export interface Generation {
   content_expired: boolean
   id: string
   task_id: string
+  kind: MediaType
+  created_at: string
+  updated_at: string
+  /** UTC deadline for the entire task, including queueing, screening and delivery. */
+  deadline_at: string
   source: 'session' | 'api_key' | 'unknown'
   api_key_id: string | null
   price_quote: {unit:string,unit_usd:number,credits_per_job:number,usd:number} | null
@@ -93,7 +98,7 @@ export interface Generation {
   prompt: string
   parameters: Parameters
   credits: number
-  status: 'queued' | 'processing' | 'succeeded' | 'failed' | 'review'
+  status: 'queued' | 'processing' | 'succeeded' | 'failed'
   error_code: string | null
   error: string | null
   assets: MediaFile[]
@@ -122,6 +127,7 @@ export class Veylgrain {
   credits(signal?: AbortSignal): Promise<{credits: number}>
   create(input: GenerationInput, idempotencyKey: string, signal?: AbortSignal): Promise<Generation>
   generation(id: string, signal?: AbortSignal): Promise<Generation>
+  /** Poll for up to 16 minutes by default. A shorter wait can return a queued or processing task. */
   wait(id: string, options?: {timeoutMs?: number, intervalMs?: number, signal?: AbortSignal}): Promise<Generation>
   upload(path: string, signal?: AbortSignal): Promise<MediaUpload>
   uploadBlob(blob: Blob, filename: string, signal?: AbortSignal): Promise<MediaUpload>
